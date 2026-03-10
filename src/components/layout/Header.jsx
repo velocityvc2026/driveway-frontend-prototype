@@ -27,16 +27,16 @@ const Header = () => {
   };
 
   return (
-    <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+    <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 hidden md:block">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-12 md:h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
             <div className="flex items-center space-x-1">
-              <Car className="h-8 w-8 text-primary-600" />
-              <Bike className="h-6 w-6 text-secondary-500" />
+              <Car className="h-5 w-5 md:h-6 md:w-6 lg:h-8 lg:w-8 text-primary-600" />
+              <Bike className="h-4 w-4 md:h-5 md:w-5 lg:h-6 lg:w-6 text-secondary-500" />
             </div>
-            <span className="text-xl font-bold text-gray-900 dark:text-white">
+            <span className="text-base md:text-lg lg:text-xl font-bold text-gray-900 dark:text-white">
               DriveWay
             </span>
           </Link>
@@ -86,8 +86,8 @@ const Header = () => {
             </form>
           </div>
 
-          {/* Right side actions */}
-          <div className="flex items-center space-x-4">
+          {/* Right side actions - hidden on mobile */}
+          <div className="hidden md:flex items-center space-x-4">
             {/* Theme toggle */}
             <button
               onClick={toggleTheme}
@@ -195,10 +195,10 @@ const Header = () => {
               </div>
             )}
 
-            {/* Mobile menu button */}
+            {/* Mobile menu button - hidden since we have bottom nav */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+              className="hidden"
             >
               {isMenuOpen ? (
                 <X className="h-6 w-6" />

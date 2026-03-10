@@ -5,6 +5,7 @@ import { products, categories } from '../data/products';
 import { useCart } from '../context/CartContext';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
+import ImageWithFallback from '../components/common/ImageWithFallback';
 
 const Shop = () => {
   const navigate = useNavigate();
@@ -60,13 +61,13 @@ const Shop = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="w-full px-4 py-8 md:py-12">
         {/* Header */}
-        <div className="mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+        <div className="mb-6 md:mb-8">
+          <h1 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
             Car Care Products
           </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-300">
+          <p className="text-sm md:text-base text-gray-600 dark:text-gray-300">
             Browse our wide selection of premium washing and care products
           </p>
         </div>
@@ -164,22 +165,22 @@ const Shop = () => {
           {/* Main Content */}
           <div className="lg:col-span-3">
             {filtered.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {filtered.map((product) => (
                   <Card
                     key={product.id}
-                    className="flex flex-col hover:scale-105 transition-transform cursor-pointer"
+                    className="flex flex-col hover:scale-102 transition-transform cursor-pointer"
                     onClick={() => navigate(`/shop/product/${product.id}`)}
                   >
                     {/* Image */}
-                    <div className="relative h-48 bg-gray-200 dark:bg-gray-700 rounded-lg overflow-hidden mb-4">
-                      <img
+                    <div className="relative h-28 bg-gray-200 dark:bg-gray-700 rounded-lg overflow-hidden mb-2">
+                      <ImageWithFallback
                         src={product.image}
                         alt={product.name}
                         className="w-full h-full object-cover"
                       />
                       {product.badge && (
-                        <div className="absolute top-2 right-2 bg-primary-600 text-white px-3 py-1 rounded-full text-xs font-bold">
+                        <div className="absolute top-1 right-1 bg-red-600 text-white px-1.5 py-0.5 rounded-full text-xs font-bold">
                           {product.badge}
                         </div>
                       )}
@@ -188,10 +189,10 @@ const Shop = () => {
                           e.stopPropagation();
                           toggleWishlist(product.id);
                         }}
-                        className="absolute top-2 left-2 p-2 bg-white dark:bg-gray-800 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                        className="absolute top-1 left-1 p-1 bg-white dark:bg-gray-800 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                       >
                         <Heart
-                          className={`h-5 w-5 ${
+                          className={`h-3 w-3 ${
                             wishlist.includes(product.id)
                               ? 'fill-red-500 text-red-500'
                               : 'text-gray-400'
@@ -201,22 +202,22 @@ const Shop = () => {
                     </div>
 
                     {/* Product Info */}
-                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-1 text-sm md:text-base">
                       {product.name}
                     </h3>
 
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3 line-clamp-2">
+                    <p className="text-xs text-gray-600 dark:text-gray-400 mb-2 line-clamp-2">
                       {product.description}
                     </p>
 
                     {/* Rating */}
                     {product.rating && (
-                      <div className="flex items-center mb-3 text-sm">
+                      <div className="flex items-center mb-2 text-xs">
                         <div className="flex">
                           {[...Array(5)].map((_, i) => (
                             <span
                               key={i}
-                              className={`h-4 w-4 ${
+                              className={`h-3 w-3 ${
                                 i < Math.floor(product.rating)
                                   ? 'text-yellow-400'
                                   : 'text-gray-300'
@@ -226,18 +227,18 @@ const Shop = () => {
                             </span>
                           ))}
                         </div>
-                        <span className="ml-2 text-gray-600 dark:text-gray-400">
+                        <span className="ml-1 text-gray-600 dark:text-gray-400">
                           {product.rating} ({product.reviews})
                         </span>
                       </div>
                     )}
 
                     {/* Price */}
-                    <div className="mb-4">
-                      <div className="flex items-baseline space-x-2">
-                        <span className="text-2xl font-bold text-primary-600">₹{product.price}</span>
+                    <div className="mb-3">
+                      <div className="flex items-baseline space-x-1">
+                        <span className="text-lg font-bold text-primary-600">₹{product.price}</span>
                         {product.originalPrice && (
-                          <span className="text-sm text-gray-500 line-through">
+                          <span className="text-xs text-gray-500 line-through">
                             ₹{product.originalPrice}
                           </span>
                         )}
@@ -253,7 +254,7 @@ const Shop = () => {
                       className="w-full mt-auto"
                       size="sm"
                     >
-                      <ShoppingCart className="h-4 w-4 mr-2" />
+                      <ShoppingCart className="h-3 w-3 mr-1" />
                       Add to Cart
                     </Button>
                   </Card>

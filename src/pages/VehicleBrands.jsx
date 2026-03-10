@@ -80,20 +80,20 @@ const VehicleBrands = () => {
 
         {/* Brands Grid */}
         {filteredBrands.length > 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-4">
             {filteredBrands.map((brand) => (
               <button
                 key={brand}
                 onClick={() => navigate(`/vehicles/${category}/${encodeURIComponent(brand)}`)}
                 className="group"
               >
-                <Card className="h-full text-center hover:scale-105 transition-transform">
-                  <div className="flex items-center justify-center h-32 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-600 rounded-lg mb-4 group-hover:from-primary-100 group-hover:to-primary-200 dark:group-hover:from-primary-900 dark:group-hover:to-primary-800 transition-colors">
-                    <span className="text-2xl font-bold text-primary-600">
+                <Card className="h-full text-center hover:scale-102 transition-transform p-3">
+                  <div className="flex items-center justify-center h-20 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-600 rounded-lg mb-2 group-hover:from-primary-100 group-hover:to-primary-200 dark:group-hover:from-primary-900 dark:group-hover:to-primary-800 transition-colors">
+                    <span className="text-xl font-bold text-primary-600">
                       {brand.substring(0, 2).toUpperCase()}
                     </span>
                   </div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                  <h3 className="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
                     {brand}
                   </h3>
                 </Card>

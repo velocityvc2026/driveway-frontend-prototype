@@ -4,7 +4,7 @@ import { Car, Bike, Facebook, Twitter, Instagram, Mail, Phone, MapPin } from 'lu
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-white">
+    <footer className="bg-gray-900 text-white hidden md:block">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
@@ -108,13 +108,13 @@ const Footer = () => {
             {/* Newsletter */}
             <div className="space-y-2">
               <h4 className="text-sm font-medium">Subscribe to our newsletter</h4>
-              <div className="flex">
+              <div className="flex flex-col sm:flex-row">
                 <input
                   type="email"
                   placeholder="Enter your email"
-                  className="flex-1 px-3 py-2 text-sm bg-gray-800 border border-gray-700 rounded-l-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-white placeholder-gray-400"
+                  className="flex-1 px-3 py-2 text-sm bg-gray-800 border border-gray-700 rounded-lg sm:rounded-l-lg sm:rounded-r-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-white placeholder-gray-400"
                 />
-                <button className="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-r-lg transition-colors">
+                <button className="mt-2 sm:mt-0 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-lg sm:rounded-l-none sm:rounded-r-lg transition-colors">
                   Subscribe
                 </button>
               </div>

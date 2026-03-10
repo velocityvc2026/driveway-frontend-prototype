@@ -8,6 +8,7 @@ import { useService } from '../context/ServiceContext';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
 import Modal from '../components/common/Modal';
+import ImageWithFallback from '../components/common/ImageWithFallback';
 import JobSheet from '../components/JobSheet';
 import useWhatsApp from '../hooks/useWhatsApp';
 
@@ -328,7 +329,7 @@ Thank you for choosing DRIVE WAY! Our team will contact you shortly.
                 {vehicleData.type} • {vehicleData.year}
               </p>
             </div>
-            <img
+            <ImageWithFallback
               src={vehicleData.image}
               alt={`${vehicleData.brand} ${vehicleData.model}`}
               className="h-24 w-32 object-cover rounded-lg"
@@ -343,7 +344,7 @@ Thank you for choosing DRIVE WAY! Our team will contact you shortly.
               Select Services
             </h3>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {categoryServices.map((service) => {
                 const isSelected = selectedServices.find(s => s.id === service.id);
                 return (
@@ -353,7 +354,7 @@ Thank you for choosing DRIVE WAY! Our team will contact you shortly.
                     className="group text-left"
                   >
                     <Card
-                      className={`h-full transition-all cursor-pointer ${
+                      className={`h-full transition-all cursor-pointer p-3 ${
                         isSelected
                           ? 'ring-2 ring-primary-600 bg-primary-50 dark:bg-primary-900'
                           : 'hover:shadow-lg'
@@ -361,47 +362,47 @@ Thank you for choosing DRIVE WAY! Our team will contact you shortly.
                       hover={false}
                     >
                       {/* Service Image */}
-                      <div className="mb-4 overflow-hidden rounded-lg">
-                        <img
+                      <div className="mb-3 overflow-hidden rounded-lg">
+                        <ImageWithFallback
                           src={service.image}
                           alt={service.name}
-                          className="w-full h-40 object-cover group-hover:scale-105 transition-transform"
+                          className="w-full h-24 object-cover group-hover:scale-105 transition-transform"
                         />
                       </div>
 
                       {/* Service Info */}
-                      <div className="mb-3">
-                        <div className="flex items-start justify-between mb-2">
-                          <h4 className="text-lg font-bold text-gray-900 dark:text-white">
+                      <div className="mb-2">
+                        <div className="flex items-start justify-between mb-1">
+                          <h4 className="text-base font-bold text-gray-900 dark:text-white">
                             {service.name}
                           </h4>
                           {isSelected && (
                             <div className="bg-primary-600 text-white rounded-full p-1">
-                              <Check className="h-4 w-4" />
+                              <Check className="h-3 w-3" />
                             </div>
                           )}
                         </div>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                        <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
                           {service.description}
                         </p>
                       </div>
 
                       {/* Duration and Price */}
-                      <div className="flex items-center justify-between pt-3 border-t border-gray-200 dark:border-gray-700">
-                        <div className="flex items-center space-x-4">
-                          <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                            <Clock className="h-4 w-4 mr-1" />
+                      <div className="flex items-center justify-between pt-2 border-t border-gray-200 dark:border-gray-700">
+                        <div className="flex items-center space-x-3">
+                          <div className="flex items-center text-xs text-gray-600 dark:text-gray-400">
+                            <Clock className="h-3 w-3 mr-1" />
                             {service.duration}
                           </div>
                         </div>
-                        <div className="text-xl font-bold text-primary-600">
+                        <div className="text-lg font-bold text-primary-600">
                           ₹{service.price}
                         </div>
                       </div>
 
                       {/* Features */}
-                      <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
-                        <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2">
+                      <div className="mt-2 pt-2 border-t border-gray-200 dark:border-gray-700">
+                        <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">
                           Includes:
                         </p>
                         <ul className="space-y-1">

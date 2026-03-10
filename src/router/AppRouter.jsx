@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
+import BottomNavigation from '../components/layout/BottomNavigation';
 import ProtectedRoute from './ProtectedRoute';
 
 // Pages
@@ -27,7 +28,7 @@ const AppRouter = () => {
     <Router>
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1">
+        <main className="flex-1 pb-16 md:pb-0">
           <Routes>
             {/* Public Routes */}
             <Route path="/" element={<Landing />} />
@@ -73,6 +74,7 @@ const AppRouter = () => {
           </Routes>
         </main>
         <Footer />
+        <BottomNavigation />
       </div>
     </Router>
   );

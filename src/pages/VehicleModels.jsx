@@ -4,6 +4,7 @@ import { ArrowLeft, Star } from 'lucide-react';
 import { useVehicle } from '../context/VehicleContext';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
+import ImageWithFallback from '../components/common/ImageWithFallback';
 
 const VehicleModels = () => {
   const { category, brand } = useParams();
@@ -131,36 +132,36 @@ const VehicleModels = () => {
           {/* Main Content - Vehicle Grid */}
           <div className="lg:col-span-3">
             {filtered.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                 {filtered.map((vehicle) => (
                   <button
                     key={vehicle.id}
                     onClick={() => navigate(`/vehicles/${category}/${encodeURIComponent(decodedBrand)}/${vehicle.id}`)}
                     className="group text-left"
                   >
-                    <Card className="h-full hover:scale-105 transition-transform">
+                    <Card className="h-full hover:scale-102 transition-transform">
                       {/* Image */}
-                      <div className="relative h-48 bg-gray-200 dark:bg-gray-700 rounded-lg overflow-hidden mb-4">
-                        <img
+                      <div className="relative h-32 bg-gray-200 dark:bg-gray-700 rounded-lg overflow-hidden mb-3">
+                        <ImageWithFallback
                           src={vehicle.image}
                           alt={`${vehicle.brand} ${vehicle.model}`}
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
 
                       {/* Details */}
-                      <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
+                      <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">
                         {vehicle.model}
                       </h3>
-                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
                         {vehicle.type} • {vehicle.year}
                       </p>
 
                       {/* Features */}
-                      <div className="mb-4">
-                        <div className="flex flex-wrap gap-2">
+                      <div className="mb-3">
+                        <div className="flex flex-wrap gap-1">
                           {vehicle.features.slice(0, 2).map((feature, idx) => (
-                            <span key={idx} className="text-xs bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 px-2 py-1 rounded">
+                            <span key={idx} className="text-xs bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 px-1.5 py-0.5 rounded">
                               {feature}
                             </span>
                           ))}
@@ -170,10 +171,10 @@ const VehicleModels = () => {
                       {/* Price */}
                       <div className="flex items-end justify-between">
                         <div>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">Starting from</p>
-                          <p className="text-2xl font-bold text-primary-600">₹{vehicle.basePrice}</p>
+                          <p className="text-xs text-gray-600 dark:text-gray-400">Starting from</p>
+                          <p className="text-xl font-bold text-primary-600">₹{vehicle.basePrice}</p>
                         </div>
-                        <Button size="sm">View</Button>
+                        <Button size="sm" className="text-xs px-2 py-1">View</Button>
                       </div>
                     </Card>
                   </button>
